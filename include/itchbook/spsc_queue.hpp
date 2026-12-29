@@ -31,6 +31,11 @@ inline void cpu_relax() noexcept {
 #endif
 }
 
+#if defined(_MSC_VER) && !defined(__clang__)
+#pragma warning(push)
+#pragma warning(disable : 4324)  // padding from alignas is the whole point here
+#endif
+
 template <class T>
 class SpscQueue {
   static_assert(std::is_nothrow_move_assignable_v<T>, "T must be nothrow move assignable");
@@ -123,5 +128,9 @@ class SpscQueue {
   alignas(kCacheLine) std::size_t mask_ = 0;
   std::unique_ptr<T[]> buffer_;
 };
+
+#if defined(_MSC_VER) && !defined(__clang__)
+#pragma warning(pop)
+#endif
 
 }  // namespace itchbook

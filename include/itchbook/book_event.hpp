@@ -15,8 +15,8 @@
 namespace itchbook {
 
 enum class EventType : std::uint8_t {
-  System,  ///< Session event; `code` holds the ITCH event code.
-  Symbol,  ///< Instrument definition: binds `locate` to `symbol`.
+  System,     ///< Session event; `code` holds the ITCH event code.
+  Directory,  ///< Instrument definition: binds `locate` to `symbol`.
   Add,
   Execute,           ///< Execution at the resting order's price.
   ExecuteWithPrice,  ///< Execution at `price`, which may differ from the order's.
@@ -62,7 +62,7 @@ class EventDecoder : public HandlerBase {
   }
 
   void on_stock_directory(const StockDirectory& m) {
-    BookEvent e = make(m.header, EventType::Symbol);
+    BookEvent e = make(m.header, EventType::Directory);
     e.symbol = m.stock;
     sink_(e);
   }

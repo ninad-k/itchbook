@@ -62,7 +62,7 @@ void BookBuilder::apply(const BookEvent& event) {
     case EventType::System:
       return;
 
-    case EventType::Symbol:
+    case EventType::Directory:
       if (!books_[event.locate] && wanted(event.symbol)) {
         books_[event.locate] = std::make_unique<OrderBook>(expected_orders_);
         symbols_[event.locate] = event.symbol;
