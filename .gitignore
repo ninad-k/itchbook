@@ -1,0 +1,19 @@
+# Build trees
+/build*/
+/out/
+/cmake-build-*/
+CMakeUserPresets.json
+
+# Captures: never commit exchange data
+*.itch
+*.itch.gz
+*.NASDAQ_ITCH50
+*.NASDAQ_ITCH50.gz
+
+# Editors and tooling
+.vs/
+.vscode/
+.idea/
+compile_commands.json
+__pycache__/
+*.pyc
