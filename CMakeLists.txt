@@ -30,6 +30,12 @@ if(MSVC AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   endif()
 else()
   target_compile_options(itchbook_options INTERFACE -Wall -Wextra -Wpedantic -Wshadow)
+  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    # At -O3 GCC reports false positives from inside libstdc++'s inlined
+    # std::vector growth path (GCC bug 100366 and relatives). The same code is
+    # clean under AddressSanitizer, which checks real bounds at run time.
+    target_compile_options(itchbook_options INTERFACE -Wno-array-bounds -Wno-stringop-overflow)
+  endif()
   if(ITCHBOOK_WERROR)
     target_compile_options(itchbook_options INTERFACE -Werror)
   endif()
